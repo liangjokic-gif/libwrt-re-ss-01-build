@@ -47,6 +47,7 @@ jobs:
         run: |
           echo "src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main" >> feeds.conf.default
           echo "src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git;main" >> feeds.conf.default
+          echo "src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main" >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
@@ -63,7 +64,10 @@ jobs:
           cd owrt
           make defconfig
           echo "=== 关键选项核对 ==="
-          grep -E "TARGET.*jdcloud_re-ss-01|PACKAGE_luci-app-(daed|passwall2|adguardhome|ttyd|vlmcsd)=y|LUCI_LANG_zh_Hans|KERNEL_DEBUG_INFO_BTF|KERNEL_BPF_EVENTS" .config || true
+          grep -E "TARGET.*jdcloud_re-ss-01|PACKAGE_(luci-app-(nikki|passwall2|adguardhome|ttyd|vlmcsd)|nikki|mihomo-meta)=y|LUCI_LANG_zh_Hans" .config || true
+          grep -q "CONFIG_PACKAGE_luci-app-nikki=y" .config
+          grep -q "CONFIG_PACKAGE_nikki=y" .config
+          grep -q "CONFIG_PACKAGE_mihomo-meta=y" .config
 
       - name: 下载源码包
         working-directory: owrt
